@@ -1,0 +1,522 @@
+        /* ==================== RESET E CONFIGURAÇÕES GLOBAIS ==================== */
+
+        /* * = Seletor universal que seleciona TODOS os elementos */
+        * {
+          margin: 0;
+          /* margin = Espaço EXTERNO do elemento. Zero remove margens padrão do navegador */
+
+          padding: 0;
+          /* padding = Espaço INTERNO do elemento. Zero remove espaçamentos padrão */
+
+          box-sizing: border-box;
+          /* box-sizing: border-box = Faz padding e border serem incluídos na largura total */
+          /* Facilita muito o cálculo de tamanhos! */
+        }
+
+        /* :root = Pseudoclasse que representa o elemento raiz (html) */
+        /* Usado para criar variáveis CSS globais */
+        :root {
+          /* Variáveis CSS começam com -- e podem ser reutilizadas */
+          --cor-principal: #7140cc;
+          /* Azul vibrante - cor principal do site */
+
+          --cor-secundaria: #1e40af;
+          /* Azul mais escuro - para hovers e destaques */
+
+          --cor-texto: #1f2937;
+          /* Cinza escuro - cor do texto principal */
+
+          --cor-texto-claro: #6b7280;
+          /* Cinza médio - para textos secundários */
+
+          --cor-fundo: #f9fafb;
+          /* Cinza muito claro - cor de fundo da página */
+
+          --cor-branco: #ffffff;
+          /* Branco puro */
+
+          --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+          /* Sombra padrão para elementos */
+        }
+
+        /* body = Estiliza o corpo principal da página */
+        body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          /* font-family = Define a família de fontes. Lista de fallback da esquerda para direita */
+          /* Se 'Segoe UI' não estiver disponível, tenta 'Tahoma', depois 'Geneva', etc */
+
+          line-height: 1.6;
+          /* line-height = Altura da linha (espaçamento vertical entre linhas de texto) */
+          /* 1.6 = 160% do tamanho da fonte (valor recomendado para legibilidade) */
+
+          color: var(--cor-texto);
+          /* var() = Função que acessa uma variável CSS */
+          /* Usa a cor de texto definida em :root */
+
+          background-color: var(--cor-fundo);
+          /* Cor de fundo da página */
+        }
+
+        /* ==================== HEADER (CABEÇALHO) ==================== */
+
+        /* header = Tag semântica que representa o cabeçalho da página */
+        header {
+          background: rgb(58, 18, 151);
+          /* linear-gradient = Cria um gradiente linear (transição suave de cores) */
+          /* 135deg = Ângulo do gradiente (diagonal do canto superior esquerdo ao inferior direito) */
+          /* 0% e 100% = Pontos de início e fim das cores */
+
+          color: var(--cor-branco);
+          /* Cor do texto no header */
+
+          padding: 4rem 2rem;
+          /* padding = Espaçamento interno */
+          /* 4rem vertical (topo e fundo), 2rem horizontal (esquerda e direita) */
+          /* rem = Unidade relativa ao tamanho da fonte raiz (geralmente 16px) */
+
+          text-align: center;
+          /* text-align = Alinha o texto horizontalmente ao centro */
+
+          box-shadow: var(--sombra);
+          /* Aplica a sombra definida nas variáveis */
+        }
+
+        /* header h1 = Seleciona o h1 que está DENTRO do header */
+        /* h1 = Heading 1 (título de nível 1 - o mais importante) */
+        header h1 {
+          font-size: 2.5rem;
+          /* font-size = Tamanho da fonte (2.5 vezes o tamanho da fonte raiz) */
+
+          margin-bottom: 0.5rem;
+          /* margin-bottom = Margem apenas na parte inferior */
+
+          font-weight: 700;
+          /* font-weight = Peso da fonte (700 = negrito) */
+          /* Valores: 100 (fino) a 900 (muito grosso) */
+        }
+
+        /* header p = Parágrafo dentro do header */
+        header p {
+          font-size: 1.2rem;
+          /* Tamanho da fonte um pouco maior que o padrão */
+
+          opacity: 0.9;
+          /* opacity = Transparência do elemento */
+          /* 0.9 = 90% opaco (10% transparente) */
+        }
+
+        /* ==================== NAVEGAÇÃO ==================== */
+
+        /* nav = Tag semântica para navegação */
+        nav {
+          background-color: var(--cor-branco);
+          /* Fundo branco */
+
+          padding: 1rem 2rem;
+          /* Espaçamento interno */
+
+          box-shadow: var(--sombra);
+          /* Sombra para dar profundidade */
+
+          position: sticky;
+          /* position: sticky = Elemento "gruda" no topo ao rolar a página */
+
+          top: 0;
+          /* top: 0 = Gruda no topo da janela */
+
+          z-index: 100;
+          /* z-index = Ordem de empilhamento (valores maiores ficam na frente) */
+          /* 100 = Garante que o menu fique sobre outros elementos */
+        }
+
+        /* nav ul = Lista não ordenada dentro do nav */
+        nav ul {
+          list-style: none;
+          /* list-style: none = Remove os marcadores (bolinhas) da lista */
+
+          display: flex;
+          /* display: flex = Ativa o Flexbox (sistema de layout flexível) */
+          /* Transforma os itens da lista em elementos flexíveis */
+
+          justify-content: center;
+          /* justify-content = Alinha itens no eixo principal (horizontal) */
+          /* center = Centraliza os itens */
+
+          gap: 2rem;
+          /* gap = Espaçamento entre os itens flex */
+          /* 2rem = Espaço de 32px entre cada item (assumindo 16px = 1rem) */
+
+          flex-wrap: wrap;
+          /* flex-wrap: wrap = Permite que itens quebrem para a próxima linha se necessário */
+          /* Importante para responsividade em telas pequenas */
+        }
+
+        /* nav a = Links dentro do nav */
+        nav a {
+          color: var(--cor-texto);
+          /* Cor do texto do link */
+
+          text-decoration: none;
+          /* text-decoration: none = Remove o sublinhado padrão dos links */
+
+          font-weight: 600;
+          /* Fonte semi-negrito */
+
+          transition: color 0.3s ease;
+          /* transition = Define transição suave entre estados */
+          /* color = Propriedade que terá transição */
+          /* 0.3s = Duração da transição (0.3 segundos) */
+          /* ease = Tipo de aceleração (começa devagar, acelera, desacelera) */
+        }
+
+        /* nav a:hover = Pseudoclasse aplicada quando o mouse passa sobre o link */
+        nav a:hover {
+          color: var(--cor-principal);
+          /* Muda a cor ao passar o mouse */
+        }
+
+        /* ==================== MAIN (CONTEÚDO PRINCIPAL) ==================== */
+
+        /* main = Tag semântica que representa o conteúdo principal */
+        main {
+          max-width: 1200px;
+          /* max-width = Largura máxima do conteúdo */
+          /* Evita que o texto fique muito largo em telas grandes */
+
+          margin: 0 auto;
+          /* margin: 0 auto = Centraliza o elemento horizontalmente */
+          /* 0 = Margem vertical, auto = Margem horizontal automática (centraliza) */
+
+          padding: 2rem;
+          /* Espaçamento interno */
+        }
+
+        /* section = Tag semântica que representa uma seção do documento */
+        section {
+          background-color: var(--cor-branco);
+          /* Fundo branco */
+
+          margin-bottom: 2rem;
+          /* Espaço entre as seções */
+
+          padding: 2rem;
+          /* Espaçamento interno */
+
+          border-radius: 8px;
+          /* border-radius = Arredonda os cantos */
+          /* 8px = Raio do arredondamento */
+
+          box-shadow: var(--sombra);
+          /* Sombra para dar profundidade */
+
+        }
+
+
+        /* section h2 = Heading 2 (título de nível 2) dentro de section */
+        section h2 {
+          color: var(--cor-principal);
+          /* Cor azul para os títulos das seções */
+
+          font-size: 2rem;
+          /* Tamanho grande para destaque */
+
+          margin-bottom: 1rem;
+          /* Espaço abaixo do título */
+
+          border-bottom: 3px solid var(--cor-principal);
+          /* border-bottom = Borda apenas na parte inferior */
+          /* 3px = Espessura da borda */
+          /* solid = Estilo da borda (linha contínua) */
+
+          padding-bottom: 0.5rem;
+          /* Espaço entre o texto e a borda */
+
+          display: inline-block;
+          /* display: inline-block = Comporta-se como inline mas aceita width/height */
+          /* Faz a borda ter apenas o tamanho do texto */
+        }
+
+        /* section p = Parágrafos dentro das seções */
+        section p {
+          color: black;
+          /* Cor cinza para texto secundário */
+
+          margin-bottom: 1rem;
+          /* Espaço entre parágrafos */
+        }
+
+        /* ==================== SEÇÃO SOBRE MIM ==================== */
+
+        /* .sobre = Classe CSS (pode ser reutilizada em múltiplos elementos) */
+        /* Classes começam com . (ponto) */
+        .sobre {
+          text-align: center;
+          /* Centraliza o texto */
+        }
+
+        /* .foto-perfil = Classe para a imagem de perfil */
+        .foto-perfil {
+          width: 200px;
+          /* width = Largura da imagem */
+
+          height: 200px;
+          /* height = Altura da imagem */
+
+          border-radius: 50%;
+          /* 50% = Transforma em círculo perfeito */
+
+          object-fit: cover;
+          /* object-fit: cover = Redimensiona a imagem para cobrir todo o espaço */
+          /* Mantém proporção e corta o excesso */
+
+          margin-bottom: 1rem;
+          /* Espaço abaixo da imagem */
+
+          border: 5px solid var(--cor-principal);
+          /* border = Borda ao redor da imagem */
+          /* 5px = Espessura, solid = Estilo, cor = Variável */
+
+          box-shadow: var(--sombra);
+          /* Sombra ao redor da imagem */
+        }
+
+        /* ==================== SEÇÃO HABILIDADES ==================== */
+
+        /* .habilidades-grid = Classe para o container das habilidades */
+        .habilidades-grid {
+          display: grid;
+          /* display: grid = Ativa o CSS Grid (sistema de layout em grade) */
+
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          /* grid-template-columns = Define as colunas da grade */
+          /* repeat() = Repete um padrão */
+          /* auto-fit = Cria quantas colunas couberem */
+          /* minmax(250px, 1fr) = Mínimo 250px, máximo 1 fração do espaço disponível */
+          /* Resultado: Colunas responsivas que se ajustam automaticamente! */
+
+          gap: 1.5rem;
+          /* gap = Espaçamento entre itens da grade */
+
+          margin-top: 2rem;
+          /* Espaço acima da grade */
+        }
+
+        /* .habilidade-card = Classe para cada card de habilidade */
+        .habilidade-card {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          /* Gradiente de fundo */
+
+          color: var(--cor-branco);
+          /* Texto branco */
+
+          padding: 1.5rem;
+          /* Espaçamento interno */
+
+          border-radius: 8px;
+          /* Cantos arredondados */
+
+          text-align: center;
+          /* Texto centralizado */
+
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          /* Transição para transform E box-shadow */
+
+          cursor: pointer;
+          /* cursor: pointer = Muda o cursor para "mãozinha" */
+        }
+
+        /* .habilidade-card:hover = Efeito ao passar o mouse */
+        .habilidade-card:hover {
+          transform: translateY(-5px);
+          /* transform: translateY = Move o elemento verticalmente */
+          /* -5px = Move 5 pixels para CIMA (negativo = para cima) */
+
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+          /* Aumenta a sombra ao passar o mouse */
+        }
+
+        /* .habilidade-card h3 = Heading 3 dentro do card */
+        .habilidade-card h3 {
+          font-size: 1.3rem;
+          /* Tamanho da fonte */
+
+          margin-bottom: 0.5rem;
+          /* Espaço abaixo do título */
+        }
+
+        /* ==================== SEÇÃO PROJETOS ==================== */
+
+        /* .projetos-grid = Grade para os projetos */
+        .projetos-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          /* Similar às habilidades, mas com mínimo de 300px */
+
+          gap: 2rem;
+          margin-top: 2rem;
+        }
+
+        /* .projeto-card = Card de cada projeto */
+        .projeto-card {
+          border: 2px solid #e5e7eb;
+          /* border = Borda ao redor do card */
+          /* 2px = Espessura, solid = Estilo, cor = Cinza claro */
+
+          border-radius: 8px;
+          padding: 1.5rem;
+          transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .projeto-card:hover {
+          transform: translateY(-5px);
+          /* Move para cima ao passar o mouse */
+
+          border-color: var(--cor-principal);
+          /* Muda a cor da borda */
+        }
+
+        .projeto-card h3 {
+          color: var(--cor-principal);
+          font-size: 1.5rem;
+          margin-bottom: 0.5rem;
+        }
+
+        /* .projeto-card a = Links dentro dos cards de projeto */
+        .projeto-card a {
+          display: inline-block;
+          /* inline-block = Permite definir margem vertical */
+
+          margin-top: 1rem;
+          /* Espaço acima do link */
+
+          color: var(--cor-principal);
+          text-decoration: none;
+          font-weight: 600;
+
+          transition: color 0.3s ease;
+        }
+
+        .projeto-card a:hover {
+          color: var(--cor-secundaria);
+          text-decoration: underline;
+          /* Adiciona sublinhado ao passar o mouse */
+        }
+
+        /* ==================== SEÇÃO CONTATO ==================== */
+
+        /* .contato-info = Informações de contato */
+        .contato-info {
+          display: flex;
+          /* Flexbox para organizar os itens */
+
+          flex-direction: column;
+          /* flex-direction: column = Organiza itens verticalmente */
+          /* Padrão seria row (horizontal) */
+
+          align-items: center;
+          /* align-items = Alinha itens no eixo transversal */
+          /* center = Centraliza horizontalmente (já que flex-direction é column) */
+
+          gap: 1rem;
+          /* Espaço entre itens */
+        }
+
+        /* .social-links = Container dos links sociais */
+        .social-links {
+          display: flex;
+          gap: 1rem;
+          margin-top: 1rem;
+        }
+
+        /* .social-btn = Botão de rede social */
+        .social-btn {
+          display: inline-block;
+          padding: 0.8rem 1.5rem;
+          background-color: var(--cor-principal);
+          color: var(--cor-branco);
+          text-decoration: none;
+          border-radius: 5px;
+          font-weight: 600;
+
+          transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .social-btn:hover {
+          background-color: var(--cor-secundaria);
+          transform: scale(1.05);
+          /* scale(1.05) = Aumenta o tamanho em 5% */
+        }
+
+        /* ==================== FOOTER (RODAPÉ) ==================== */
+
+        /* footer = Tag semântica que representa o rodapé */
+        footer {
+          background-color: var(--cor-texto);
+          /* Fundo escuro */
+
+          color: var(--cor-branco);
+          /* Texto branco */
+
+          text-align: center;
+          padding: 2rem;
+          margin-top: 3rem;
+        }
+
+        /* ==================== RESPONSIVIDADE ==================== */
+
+        /* @media = Media Query (consulta de mídia) */
+        /* Permite aplicar estilos diferentes baseado em condições (como tamanho de tela) */
+        @media (max-width: 768px) {
+          /* max-width: 768px = Aplica estilos apenas quando a largura for no máximo 768px */
+          /* Ou seja: tablets e celulares */
+
+          header h1 {
+            font-size: 2rem;
+            /* Reduz o tamanho do título em telas pequenas */
+          }
+
+          nav ul {
+            flex-direction: column;
+            /* Muda para organização vertical em telas pequenas */
+
+            gap: 1rem;
+            /* Reduz o espaço entre itens */
+          }
+
+          section {
+            padding: 1.5rem;
+            /* Reduz o padding em telas pequenas */
+          }
+
+          .habilidades-grid,
+          .projetos-grid {
+            grid-template-columns: 1fr;
+            /* 1fr = Uma coluna ocupando todo o espaço disponível */
+            /* Em telas pequenas, cada item ocupa uma linha inteira */
+          }
+
+          .social-links {
+            flex-direction: column;
+            /* Links sociais empilhados verticalmente em mobile */
+          }
+        }
+
+        @media (max-width: 480px) {
+          /* Telas muito pequenas (celulares em modo retrato) */
+
+          header {
+            padding: 2rem 1rem;
+            /* Reduz ainda mais o padding */
+          }
+
+          header h1 {
+            font-size: 1.5rem;
+            /* Título ainda menor */
+          }
+
+          .foto-perfil {
+            width: 150px;
+            height: 150px;
+            /* Foto menor em telas muito pequenas */
+          }
+        }

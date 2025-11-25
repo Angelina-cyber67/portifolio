@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- DOCTYPE = Declaração do tipo de documento HTML5 -->
+<html lang="pt-BR">
+<!-- html = Elemento raiz de toda página HTML -->
+<!-- lang="pt-BR" = Define o idioma da página como Português Brasileiro -->
+
+<head>
+    <!-- head = Seção que contém metadados (informações sobre a página) -->
+
+    <meta charset="UTF-8">
+    <!-- charset="UTF-8" = Define a codificação de caracteres para suportar acentos e caracteres especiais -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- viewport = Configura a visualização em dispositivos móveis -->
+    <!-- width=device-width = Largura da página se ajusta à largura da tela -->
+    <!-- initial-scale=1.0 = Zoom inicial de 100% -->
+
+    <meta name="description" content="Portfólio pessoal de [Seu Nome] - Desenvolvedor Web">
+    <!-- description = Descrição da página que aparece nos resultados de busca do Google -->
+
+    <title>Desenvolvedor Web</title>
+    <!-- title = Título que aparece na aba do navegador -->
+
+    <link rel="stylesheet" href="style.css">
+
+   
+</head>
+
+<body>
+    <!-- ==================== HEADER (CABEÇALHO) ==================== -->
+    <header>
+        <!-- header = Cabeçalho da página -->
+        <h1>Maria Angelina</h1>
+        <!-- h1 = Título principal (mais importante) -->
+
+        <p>Desenvolvedor Web Full Stack</p>
+        <!-- p = Parágrafo -->
+    </header>
+
+
+
+    <!-- ==================== MAIN (CONTEÚDO PRINCIPAL) ==================== -->
+    <main>
+        <!-- main = Conteúdo principal da página -->
+
+        <!-- SEÇÃO SOBRE MIM -->
+        <section id="sobre" class="sobre">
+            <!-- id = Identificador único do elemento -->
+            <!-- class = Classe CSS (pode ser usada em múltiplos elementos) -->
+
+            <img src="the-black-cat.png" alt="Foto de perfil" class="foto-perfil">
+            <!-- img = Elemento de imagem -->
+            <!-- src = Source (origem/caminho da imagem) -->
+            <!-- alt = Texto alternativo (acessibilidade e SEO) -->
+
+            <h2>Sobre Mim</h2>
+
+            <p>
+                Olá! Sou uma desenvolvedora web apaixonada por criar experiências digitais incríveis.
+                Tenho experiência em desenvolvimento front-end e back-end,
+                sempre buscando aprender novas tecnologias e melhorar minhas habilidades.
+            </p>
+
+            <p>
+                Atualmente, estou focado em back-end e sempre aberta a novos desafios e
+                oportunidades de colaboração.
+            </p>
+        </section>
+
+        <!-- SEÇÃO HABILIDADES -->
+        <section id="habilidades">
+            <h2>Habilidades</h2>
+
+            <div class="habilidades-grid">
+                <!-- div = Division (divisão/container genérico) -->
+
+                <div class="habilidade-card">
+                    <h3>🎨 Front-end</h3>
+                    <!-- h3 = Heading 3 (título de nível 3) -->
+
+                    <p>HTML5, CSS3, JavaScript </p>
+                </div>
+
+                <div class="habilidade-card">
+                    <h3>⚙️ Back-end</h3>
+                    <p>Node.js,Express</p>
+                </div>
+
+                <div class="habilidade-card">
+                    <h3>🗄️ Banco de Dados</h3>
+                    <p>MySQL</p>
+                </div>
+
+                <div class="habilidade-card">
+                    <h3>🛠️ Ferramentas</h3>
+                    <p>Git, GitHub, VS Code</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO PROJETOS -->
+        <section id="projetos">
+            <h2>Projetos</h2>
+
+            <div class="projetos-grid">
+                <div class="projeto-card">
+                    <h3>📱 Projeto 1 – Página de Portfólio Pessoal (HTML + CSS)</h3>
+                    <p>
+                        criar uma página simples e bonita para apresentação pessoal.
+                    </p>
+                    <p><strong>Tecnologias:</strong> HTML, CSS</p>
+                    <!-- strong = Enfatiza o texto (negrito com importância semântica) -->
+
+                    <a href="#" target="_blank">Ver Projeto →</a>
+                    <!-- target="_blank" = Abre o link em uma nova aba -->
+                </div>
+
+                <div class="projeto-card">
+                    <h3>🌐 Projeto 2 – Calculadora Interativa (HTML + CSS + JavaScript)</h3>
+                    <p>
+                        lógica de programação e manipulação do DOM.
+                    </p>
+                    <p><strong>Tecnologias:</strong> HTML5, CSS3, JavaScript</p>
+                    <a href="./calculadora/index.html" target="_blank">Ver Projeto →</a>
+                </div>
+
+                <div class="projeto-card">
+                    <h3>✔ Projeto 3 – Lista de Tarefas (To-Do List)</h3>
+                    <p>
+                        Mostrar como armazenar dados e criar interatividade real.
+                    </p>
+                    <p><strong>Tecnologias:</strong> HTML, CSS, JavaScript </p>
+                    <a href="./to_do_list/index.html" target="_blank">Ver Projeto →</a>
+                </div>
+
+                <div class="projeto-card">
+                    <h3>Projeto 4 – Página com Autenticação Simples (Login Local)</h3>
+                    <p>
+                        Mostrar como armazenar dados e criar interatividade real.
+                    </p>
+                    <p><strong>Tecnologias:</strong> JavaScript + Servidor (Node.js ou simulação local)</p>
+                    <a href="./login/index.html" target="_blank">Ver Projeto →</a>
+                </div>
+
+                <div class="projeto-card">
+                    <h3>Projeto 5 – Mini Blog com Servidor (Node.js + HTML/CSS/JS)</h3>
+                    <!-- <p>
+                        Mostrar como armazenar dados e criar interatividade real.
+                    </p> -->
+                    <p><strong>Tecnologias:</strong> Rotas no servidor
+
+                        Templates (EJS ou Handlebars)
+
+                        Armazenamento de dados (JSON ou SQLite)
+
+                        Deploy local</p>
+                    <a href="./blog/index.html" target="_blank">Ver Projeto →</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO CONTATO -->
+        <section id="contato">
+            <h2>Contato</h2>
+
+            <div class="contato-info"><p>
+                    📱 <strong>Telefone:</strong> (85) 9124-5360
+                </p>
+                <p>
+                    📍 <strong>Localização:</strong> Meruoca, Ceará
+                </p>
+
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/maria-angelina-47450238a/" target="_blank" class="social-btn">
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/Angelina-cyber67" target="_blank" class="social-btn">
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER (RODAPÉ) ==================== -->
+    <footer>
+        <!-- footer = Rodapé da página -->
+
+        <p>&copy; 2025 Seu Nome. Todos os direitos reservados.</p>
+        <!-- &copy; = Entity HTML para o símbolo de copyright © -->
+
+        <!-- <p>Desenvolvido com ❤️ e muito ☕</p> -->
+    </footer>
+</body>
+
+</html>
